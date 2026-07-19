@@ -1,0 +1,32 @@
+name: Generar .exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          pip install pyinstaller customtkinter
+
+      - name: Compilar el .exe
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name "Inventario SAONA" main.py
+
+      - name: Subir el .exe generado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Inventario-SAONA-exe
+          path: dist/Inventario SAONA.exe
